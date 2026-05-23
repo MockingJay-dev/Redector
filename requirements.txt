@@ -1,0 +1,13 @@
+# Mockingjay Redactor dependencies
+#
+# Install with:  pip install -r requirements.txt
+#
+# All dependencies run locally - no cloud APIs, no telemetry.
+
+# Required: encrypted mapping storage (Fernet + PBKDF2)
+cryptography>=41.0.0
+
+# Optional but recommended: full YAML support
+# (a minimal built-in parser handles the subset used by configs,
+# but pyyaml gives you better error messages and full YAML 1.1)
+pyyaml>=6.0

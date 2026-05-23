@@ -1,0 +1,33 @@
+# Example engagement config - rename this directory to use it as a template.
+#
+# Each engagement gets its own folder under engagements/<engagement-name>/
+# containing a single config.yaml. Configs map original values to
+# redacted replacements.
+
+company_names:
+  "Example Company": "Vendor X"
+  "ExampleCompany": "VendorX"
+  "example_company": "vendor_x"
+
+domains:
+  "example.com": "vendor-x.example"
+  "api.example.com": "api.vendor-x.example"
+  "app.example.com": "app.vendor-x.example"
+
+custom_patterns:
+  - name: example_internal_id
+    pattern: 'EXAMPLE-\d{4,}'
+    replacement: '<INTERNAL_ID>'
+
+# safe | strict | paranoid
+# safe is recommended unless you have specific reasons for stricter modes.
+default_mode: safe
+
+# When true, an encrypted mapping is saved alongside the output so you
+# can reverse the redaction with your password. Set to false for one-way
+# redaction (mapping never stored on disk).
+reversible: true
+
+notes: |
+  This is an example engagement config showing all supported fields.
+  Copy this directory and rename it for each new client/engagement.
